@@ -11,7 +11,7 @@ const kind=(i,t)=>{const g=D.gpr_z[i][t],c=D.ceri1[i][t];return g==null||c==null
 const KN=()=>({A:T('A 일치','A Both'),B:T('B 보도만','B News only'),C:T('C 충격만','C Market only'),D:T('D 평시','D Calm'),N:T('계산 안 됨','Not computed')});
 const L=104,TOP=30,RH=13,rows=D.meta.countries.map(c=>c.iso3);let W=0,cw=1;
 const heat=()=>{const cv=$('heat'),r=Math.min(devicePixelRatio||1,2);W=Math.max(760,$('heatw').clientWidth);cw=(W-L)/M.length;const H=TOP+rows.length*RH+22;cv.width=W*r;cv.height=H*r;cv.style.width=W+'px';cv.style.height=H+'px';
- const x=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();x.scale(r,r);x.font='12px "Pretendard Sub",sans-serif';x.textBaseline='middle';
+ const x=cv.getContext('2d'),cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();x.scale(r,r);x.font='500 12px "CERI Serif","CERI Serif More",serif';x.textBaseline='middle';
  rows.forEach((i,k)=>{const y=TOP+k*RH;x.fillStyle=v('--sub');x.textAlign='right';x.fillText(k%1?'':CERI.name(i).replace('남아프리카공화국','남아공'),L-8,y+RH/2);
   for(let t=0;t<M.length;t++){const q=kind(i,t);if(q==='N')continue;x.fillStyle=COL[q]||v('--line');x.fillRect(L+t*cw,y+1,q==='D'?cw+.5:Math.max(cw,1.8),RH-2)}});
  x.textAlign='center';x.fillStyle=v('--sub');for(let y=1995;y<=2025;y+=5)x.fillText(y,L+M.indexOf(y+'-01')*cw,H-9);
