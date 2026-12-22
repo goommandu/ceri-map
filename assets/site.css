@@ -12,7 +12,7 @@ h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor
 .site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .site>div{max-width:1560px;margin:auto;padding:0 32px;min-height:68px;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-height:44px}
-.logo svg{width:32px;height:32px;flex:none}.logo b{font-size:21px;letter-spacing:.01em}
+.logo svg{width:73px;height:54px;flex:none}
 .logo span{border-left:1px solid var(--line);padding-left:12px;font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.03em;color:var(--sub)}.logo span i{display:block;font-style:normal;color:var(--ink)}
 .site nav{display:flex;gap:2px}
 .site nav a{padding:0 13px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-size:13px;font-weight:650;letter-spacing:.02em;color:var(--sub);white-space:nowrap}
