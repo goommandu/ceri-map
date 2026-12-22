@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko" data-root="..">
+<head>
+<meta charset="utf-8">
+<title data-en="Country economic shock index, CERI dashboard">국가별 경제 충격 지수 CERI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--bg2:light-dark(#f3f4f8,#15171b);--grid:light-dark(#eceef2,#262930);--gpr:#2a78d6;--ceri:#eb6834;--both:#6250d6;--calm:#b9bfc5;--out:#e9ecef;--null:light-dark(#f4f5f7,#20232a)}
+body{background:radial-gradient(900px 620px at 45% 360px,var(--bg2),transparent) no-repeat,var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gpr);outline-offset:2px}
+.wrap{max-width:1560px;margin:auto;padding:0 32px}
+.tool{display:flex;align-items:center;gap:12px;padding:20px 0;flex-wrap:wrap}
+h1{font-size:20px;line-height:1.25;font-weight:700}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+.ctl{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;background:var(--card)}
+.seg button{border:0;background:none;border-radius:99px;padding:0 14px;min-height:36px;font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:0 16px;font-size:14px;font-weight:600;white-space:nowrap}
+main.top{display:grid;grid-template-columns:232px minmax(0,1fr) minmax(320px,27%);gap:18px 24px;align-items:start}
+.hero{padding-top:10px}
+.hero .lab{font-size:15px;font-weight:600}
+#mon{font-size:58px;line-height:1.05;font-weight:750;letter-spacing:-.03em;margin:2px 0}
+#cap{font-size:15px;color:var(--sub);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.leg{list-style:none;margin:0;padding:0;font-size:15px}
+.leg li{display:flex;align-items:center;gap:9px;padding:2px 0}
+.leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.dot{width:13px;height:13px;border-radius:50%;flex:none;background:var(--c)}
+.A{--c:repeating-linear-gradient(45deg,#6250d6 0 3px,#e6e1ff 3px 4.3px)}.B{--c:var(--gpr)}.C{--c:var(--ceri)}.D{--c:var(--calm)}
+.N{--c:repeating-linear-gradient(45deg,#dfe2e8 0 2px,#8d95a3 2px 3px)}.X{--c:var(--out);box-shadow:0 0 0 1px #9aa1ad88}
+.note{margin-top:12px;font-size:13px;line-height:1.5;color:var(--sub)}
+.stage{position:relative}
+#map{display:block;width:100%;touch-action:none;cursor:grab}.zoomed #map{-webkit-mask:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 30px),#0000),linear-gradient(#0000,#000 26px,#000 calc(100% - 26px),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}#map:active{cursor:grabbing}
+.view{position:absolute;left:0;bottom:0;display:flex;gap:6px;z-index:2}
+.view .seg{padding:3px}.view .seg button{min-height:32px;padding:0 11px;font-size:13px}
+.zoom{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:19px;line-height:1}
+.call{position:absolute;right:0;top:44px;width:222px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px}
+.who{display:flex;align-items:center;gap:8px}
+.who select{flex:1;border:0;background:var(--card);font-weight:700;font-size:16px;min-height:32px;padding:0;text-overflow:ellipsis}
+#kind{font-size:14px;color:var(--sub);margin-bottom:6px}
+.val{display:flex;align-items:baseline;gap:8px;font-size:14px;padding:3px 0}
+.val i{width:14px;height:3px;border-radius:2px;background:var(--k);align-self:center}
+.val b{margin-left:auto;font-size:24px;line-height:1.2;font-weight:700}.val b.no{font-size:14px;color:var(--sub);font-weight:600}
+#pil{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:13px}
+.p{display:grid;grid-template-columns:52px 1fr 40px;gap:6px;align-items:center;min-height:23px}
+.p u{position:relative;height:9px;background:linear-gradient(var(--sub),var(--sub)) 50% 0/1px 100% no-repeat,var(--grid);border-radius:2px}
+.p u s{position:absolute;top:0;bottom:0;background:var(--ceri);border-radius:2px}
+.p b{text-align:right;font-variant-numeric:tabular-nums}.p em{grid-column:2/4;font-style:normal;color:var(--sub)}
+#why{color:var(--sub);line-height:1.45;margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ph h2{font-size:16px;margin-right:auto}
+.ph .seg{padding:2px}.ph .seg button{min-height:32px;padding:0 11px;font-size:13px}
+.ct{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;margin-top:6px}
+.ct i{width:14px;height:3px;border-radius:2px;background:var(--k)}.ct span{margin-left:auto;font-weight:500;color:var(--sub)}
+.panel svg{display:block;width:100%;height:142px;cursor:crosshair;touch-action:pan-y}
+svg text{font-size:12px;fill:var(--sub);font-variant-numeric:tabular-nums}
+.time{grid-column:1/-1;max-width:1000px;width:100%;margin:auto}
+.bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 22px 8px 10px;box-shadow:var(--shadow)}
+#play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);flex:none;display:grid;place-items:center}
+#play svg{width:16px;height:16px;fill:var(--ink)}
+.step{border:0;background:none;width:32px;height:44px;font-size:22px;flex:none}
+.sl{flex:1;position:relative;padding-bottom:18px}
+#t{display:block;width:100%;margin:0;height:26px;appearance:none;background:none;cursor:pointer}
+#t::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+#t::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+#t::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--on);border:3px solid var(--card);box-shadow:0 0 0 1px var(--on)}
+#t::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--on);border:3px solid var(--card);box-shadow:0 0 0 1px var(--on)}
+.yr{position:absolute;left:9px;right:9px;bottom:0;height:18px;font-size:13px;color:var(--sub);pointer-events:none}
+.yr span{position:absolute;transform:translateX(-50%)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:36px;padding:0 13px;font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onink)}
+section{padding:44px 0 0}
+section>h2{font-size:26px;line-height:1.2;margin-bottom:6px}
+.lead{color:var(--sub);max-width:70ch;margin-bottom:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.two h3{font-size:16px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.ev{display:flex;flex-wrap:wrap;gap:6px}
+.ev .chip{font-variant-numeric:tabular-nums;padding:0 10px}
+.ev .q{border-color:var(--ceri);border-width:2px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:28px}
+.four div{padding:16px 0;font-size:14px;color:var(--sub)}.four b{display:block;font-size:36px;line-height:1.15;color:var(--ink);letter-spacing:-.02em}
+.four .dot{display:inline-block;vertical-align:-1px;margin-right:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.three h3{font-size:15px;color:var(--sub);font-weight:600}.three strong{display:block;font-size:22px;line-height:1.3;margin-bottom:8px}
+.three p{font-size:14px;color:var(--sub)}
+.r{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:10px;gap:2px 8px}
+.r div{grid-column:1/3;height:8px;border-radius:0 4px 4px 0;background:var(--k)}.r span:nth-of-type(2n){font-weight:650}
+dl{display:grid;grid-template-columns:130px 1fr;gap:10px 20px;margin:0;max-width:980px}dt{font-weight:700}dd{margin:0;color:var(--sub)}
+details{border-top:1px solid var(--line);margin-top:28px}summary{min-height:48px;display:flex;align-items:center;font-weight:650;cursor:pointer}summary::before{content:"+";width:20px}details[open] summary::before{content:"−"}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+td button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;min-height:28px;text-align:left}
+.src{padding:36px 0 0;font-size:13px;color:var(--sub)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--on);color:var(--onink);font-size:13px;line-height:1.4;border-radius:8px;padding:6px 10px;display:none;white-space:pre-line;max-width:230px}
+.flat .call,.strip .call{position:static;width:auto;margin-top:52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.flat .call #pil,.strip .call #pil{grid-column:1/3}
+.flat .view,.strip .view{bottom:auto;top:var(--mh)}
+@media(max-width:1179px){main.top{grid-template-columns:220px minmax(0,1fr)}.panel{grid-column:1/-1;order:3}.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:899px){.yr span:nth-child(9){display:none}.wrap{padding:0 16px}main.top{grid-template-columns:minmax(0,1fr)}.ctl{margin-left:0;width:100%}.hero{padding:0}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tool{padding:14px 0}.charts{grid-template-columns:minmax(0,1fr);gap:0}.four{grid-template-columns:1fr 1fr}#mon{font-size:56px}
+.ctl{gap:6px}.ctl .seg button{padding:0 8px;font-size:13px}.ctl .pill{padding:0 10px;font-size:13px}.bar{border-radius:24px;padding:8px 12px 8px 8px;gap:4px}.jump{justify-content:flex-start}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}
+.time .step{width:26px}th,td{padding:7px 4px;font-size:13px}.yr .odd{display:none}}
+</style>
+</head>
+<body>
+<script>CERI.header('dashboard')</script>
+<div class="wrap">
+<div class="tool">
+<h1 data-en="Country economic shock index<small>CERI × GPR, 34 countries, 1992.01~2026.09</small>">국가별 경제 충격 지수<small>CERI × GPR, 34개국 1992.01~2026.09</small></h1>
+<div class="ctl">
+<div class="seg" id="ver" role="group" aria-label="지수 버전" data-en-label="Index version"><button data-v="1">CERI 1.0</button><button data-v="2">CERI 2.0</button></div>
+<button class="pill" id="toMethod" data-en="Methodology ↓">산출 방법 ↓</button>
+</div>
+</div>
+<main class="top">
+<div class="hero">
+<div class="lab" data-en="Selected month">선택한 달</div>
+<div id="mon" aria-live="off"></div>
+<p id="cap"></p>
+<ul class="leg" id="leg"></ul>
+<p class="note" data-en="GPR = newspaper coverage, CERI = market prices (<span id='mk'></span>). The two are rarely high in the same month.">GPR = 신문 보도량, CERI = 시장 가격(<span id="mk"></span>). 두 지수가 같은 달에 함께 켜진 경우는 드물다.</p>
+</div>
+<div class="stage" id="stage">
+<canvas id="map" tabindex="0" role="img" aria-label="34개국의 유형을 색으로 표시한 세계지도. 같은 내용은 아래 표에서 볼 수 있다." data-en-label="World map showing the type of 34 countries by colour. The table below has the same content."></canvas>
+<div class="view"><div class="seg" id="proj" role="group" aria-label="지도 모양" data-en-label="Map type"><button data-v="globe" data-en="Globe">지구본</button><button data-v="flat" data-en="Flat">평면</button></div><button class="zoom" id="zi" aria-label="확대" data-en-label="Zoom in">+</button><button class="zoom" id="zo" aria-label="축소" data-en-label="Zoom out">−</button><button class="zoom" id="zr" aria-label="처음 크기로" data-en-label="Reset view" title="처음 크기로">↺</button></div>
+<div class="call" id="call">
+<div><div class="who"><span class="dot" id="cd"></span><select id="sel" aria-label="나라 선택" data-en-label="Choose a country"></select></div><div id="kind"></div></div>
+<div><div class="val" style="--k:var(--gpr)"><i></i>GPR z<b id="vg"></b></div>
+<div class="val" style="--k:var(--ceri)"><i></i><span class="cn"></span><b id="vc"></b></div></div>
+<div id="pil"></div>
+</div>
+</div>
+<div class="panel">
+<div class="ph"><h2 id="pt"></h2><div class="seg" id="rng" role="group" aria-label="표시 기간" data-en-label="Period"><button data-v="60" data-en="5y">5년</button><button data-v="120" data-en="10y">10년</button><button data-v="417" data-en="All">전체</button></div></div>
+<div class="charts">
+<div><div class="ct" style="--k:var(--gpr)"><i></i>GPR z<span data-en="▲ News surge event">▲ 보도 급등 사건</span></div><svg id="c1" role="img" aria-label="GPR z 시계열" data-en-label="GPR z over time"></svg></div>
+<div><div class="ct" style="--k:var(--ceri)"><i></i><b class="cn"></b><span id="evn"></span></div><svg id="c2" role="img" aria-label="CERI 시계열" data-en-label="CERI over time"></svg></div>
+</div>
+<p class="note" style="margin-top:6px" data-en="Dashed line: threshold 2.0. Hatching: not computed. The two charts use different vertical scales.">점선은 판정선 2.0, 빗금은 계산 안 된 기간. 두 그래프의 세로축 범위는 서로 다르다.</p>
+</div>
+<div class="time">
+<div class="bar"><button id="play" ></button><button class="step" id="prev" aria-label="이전 달" data-en-label="Previous month">‹</button>
+<div class="sl"><input type="range" id="t" min="0" step="1" aria-label="달 선택" data-en-label="Choose a month"><div class="yr" id="yr"></div></div><button class="step" id="next" aria-label="다음 달" data-en-label="Next month">›</button></div>
+<div class="jump" id="jump"></div>
+</div>
+</main>
+
+<section><h2 id="eh"></h2><p class="lead" data-en="An event is the first month above the 2.0 threshold after six months with none. Select a month to move the map and charts to it.">사건은 판정선 2.0을 넘은 달 가운데 직전 6개월에 넘은 달이 없던 첫 달이다. 달을 누르면 지도와 그래프가 그 달로 옮겨 간다.</p>
+<div class="two"><div><h3><span class="dot B"></span><span id="e1h"></span></h3><div class="ev" id="e1"></div></div><div><h3><span class="dot C"></span><span id="e2h"></span></h3><div class="ev" id="e2"></div><p class="note" id="e2n"></p></div></div></section>
+
+<section><h2 data-en="Results for the full period">전체 기간 결과</h2><p class="lead" data-en="34 countries, 1992.01~2026.09. CERI 1.0 has 13,484 valid country-months (CERI 2.0 has 13,565).">34개국, 1992.01~2026.09. CERI 1.0 기준 유효 국가-월은 13,484개(CERI 2.0은 13,565개)다.</p>
+<div class="four"><div><b>69</b><span class="dot A"></span><span data-en="A Both">A 일치</span></div><div><b>877</b><span class="dot B"></span><span data-en="B News only">B 보도만</span></div><div><b>439</b><span class="dot C"></span><span data-en="C Market only">C 충격만</span></div><div><b>12,099</b><span class="dot D"></span><span data-en="D Calm">D 평시</span></div></div>
+<div class="three">
+<div><h3 data-en="Criterion 1: new information">기준 ① 새 정보</h3><strong data-en="Met">충족</strong><p data-en="Of 505 news surge events, 88.1% had no market shock within one month either side.">보도 급등 사건 505건 중 88.1%에서 ±1개월 안에 시장 충격이 나타나지 않았다.</p></div>
+<div><h3 data-en="Criterion 2: validity">기준 ② 타당성</h3><strong data-en="Weakly met">약하게 충족</strong><div id="g2"></div></div>
+<div><h3 data-en="Criterion 3: added value">기준 ③ 더해지는 가치</h3><strong data-en="Not confirmed">확인하지 못함</strong><div id="g3"></div><p style="margin-top:10px" data-en="CERI 1.0 industrial production: Holm p = 0.096. CERI 2.0: effect +0.015, 216 signals, p = 0.597.">CERI 1.0 산업생산 Holm p = 0.096. CERI 2.0은 효과 +0.015, 신호 216건, p = 0.597.</p></div>
+</div></section>
+
+<section id="method"><h2 data-en="Methodology and how to read it">산출 방법과 읽는 법</h2><p class="lead" data-en="Colour compares the two indices with the 2.0 threshold in the same month. Appearing together does not imply cause.">색은 같은 달의 두 지수를 판정선 2.0과 비교한 결과다. 같은 달에 함께 나타난 것이 원인을 뜻하지는 않는다.</p>
+<dl><dt>GPR z</dt><dd data-en="z-score of a country geopolitical risk index built from newspaper coverage. 2.0 or more counts as a news surge.">신문 보도량으로 만든 국가별 지정학 위험 지수의 z점수. 2.0 이상이면 보도 급등으로 본다.</dd>
+<dt>CERI 1.0</dt><dd data-en="Built from stock prices and exchange rates. Shown first because the main results use it.">주가와 환율로 만든 지수. 보고서 결과의 중심이어서 처음 화면에 쓴다.</dd>
+<dt>CERI 2.0</dt><dd data-en="Built from four pillars: stock prices, exchange rates, government bond yields and commodities. The number of pillars with data, k, varies by country and period.">주가, 환율, 국채금리, 원자재 네 기둥으로 만든 지수. 나라와 기간에 따라 값이 있는 기둥 수 k가 다르다.</dd>
+<dt data-en="Four types">네 유형</dt><dd data-en="A Both: GPR and CERI are 2.0 or more. B News only: GPR alone. C Market only: CERI alone. D Calm: neither. If either value is missing the month is left as not computed.">A 일치는 GPR과 CERI가 모두 2.0 이상, B 보도만은 GPR만, C 충격만은 CERI만 2.0 이상, D 평시는 둘 다 2.0 미만이다. 둘 중 하나라도 값이 없으면 계산 안 됨으로 둔다.</dd>
+<dt data-en="Limits of CERI">CERI의 한계</dt><dd data-en="CERI does not separate causes such as financial crises or commodity shocks, so C Market only cannot be read as a geopolitical crisis. Whether it moves ahead of later events was not tested.">CERI는 금융위기, 원자재 충격 등 원인을 가리지 않는다. 그래서 C 충격만을 지정학 위기로 읽을 수 없다. 앞으로의 일을 미리 보여 주는지는 검증하지 않았다.</dd>
+<dt data-en="Blank months">빈 달</dt><dd data-en="Months under the exclusion rules or without data are left blank. CERI for Russia is excluded from 2022.03.">제외 규칙에 걸리거나 자료가 없는 달은 비워 두었다. 러시아의 CERI는 2022.03부터 제외했다.</dd>
+<dt data-en="Rounding">반올림</dt><dd data-en="The map uses data rounded to two decimals, so a few months right at the threshold may differ in type from the full-period totals above.">지도는 소수 둘째 자리로 반올림된 자료로 색을 칠한다. 판정선에 붙은 몇몇 달은 위의 전체 기간 집계와 유형이 다를 수 있다.</dd>
+<dt data-en="Outside sample">표본 밖</dt><dd data-en="Argentina, Colombia, Egypt, Peru, the Philippines, Saudi Arabia, Tunisia, Ukraine, Vietnam and Hong Kong are shown as no data.">아르헨티나, 콜롬비아, 이집트, 페루, 필리핀, 사우디아라비아, 튀니지, 우크라이나, 베트남, 홍콩은 자료 없음으로 표시한다.</dd></dl>
+<details><summary><span id="th"></span></summary><table><thead><tr><th data-en="Country">나라</th><th>GPR z</th><th class="cn"></th><th data-en="Type">유형</th></tr></thead><tbody id="tb"></tbody></table></details>
+</section>
+<p class="src" data-en="Visualisation for the research project on a country economic shock index (CERI) that complements GPR with market prices. Map shapes: Natural Earth (world-atlas). Borders follow the map data as supplied.">주제탐구 「시장 가격으로 GPR을 보완하는 국가별 경제 충격 지수(CERI) 설계와 검증」 시각화. 지도 모양: Natural Earth(world-atlas). 국경 표시는 지도 자료를 그대로 따른 것이다.</p>
+</div>
+<script>CERI.footer()</script>
+<div id="tip" role="status"></div>
+<script src="../assets/geo.js"></script><script src="../assets/world-low.js"></script><script src="../assets/data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), D=CERI_DATA,T=CERI.T;
+const M=D.meta.months, CT=D.meta.countries, TH=D.meta.threshold, last=M.length-1;
+let NAME,KIND,JUMP,PIL,OUT;
+const NUM=CERI.NUM;
+
+const POS=CERI.POS;
+/* 언어를 바꾸면 이름표를 다시 만든다 */
+const words=()=>{NAME=Object.fromEntries(CT.map(c=>[c.iso3,CERI.name(c.iso3)]));
+ KIND={A:T('A 일치','A Both'),B:T('B 보도만','B News only'),C:T('C 충격만','C Market only'),D:T('D 평시','D Calm'),N:T('계산 안 됨','Not computed'),X:T('표본 밖(자료 없음)','Outside sample (no data)')};
+ JUMP=[['2008-10',T('금융위기','Financial crisis')],['2011-11',T('유로 재정위기','Euro debt crisis')],['2014-12',T('러시아 루블','Russian rouble')],['2020-03',T('코로나19','COVID-19')],['2022-03',T('러시아 침공 직후','After the invasion')]];
+ PIL=[['s',T('주가','Stocks')],['e',T('환율','FX')],['r',T('국채금리','Yields')],['c',T('원자재','Commod.')]];
+ OUT={'032':T('아르헨티나','Argentina'),'170':T('콜롬비아','Colombia'),'818':T('이집트','Egypt'),'604':T('페루','Peru'),'608':T('필리핀','Philippines'),'682':T('사우디아라비아','Saudi Arabia'),'788':T('튀니지','Tunisia'),'804':T('우크라이나','Ukraine'),'704':T('베트남','Vietnam'),'344':T('홍콩','Hong Kong')}};words();
+
+
+const S={m:M.indexOf('2022-03'),c:'DEU',v:1,rng:120,flat:false};
+const dot=m=>m.replace('-','.'), f=v=>v==null?T('계산 안 됨','n/a'):v.toFixed(2).replace('-','−');
+const ceri=()=>S.v===1?D.ceri1:D.ceri2, cn=()=>'CERI '+S.v+'.0';
+const kind=(i,m)=>{const g=D.gpr_z[i][m],c=ceri()[i][m];return g==null||c==null?'N':g>=TH?(c>=TH?'A':'B'):c>=TH?'C':'D'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* 주소의 # 뒤에 달-나라-버전을 담아 같은 화면을 다시 열 수 있게 한다. 예: #2020-03-ITA-c2 */
+const readHash=()=>{const h=location.hash.slice(1),x=h.match(/^(\d{4}-\d\d)-([A-Z]{3})-c([12])/);if(!x||M.indexOf(x[1])<0||!NAME[x[2]])return;
+ S.m=M.indexOf(x[1]);S.c=x[2];S.v=+x[3];S.flat=/-flat/.test(h);const q=h.match(/-(dark|light)/);if(q)document.documentElement.dataset.theme=q[1]};
+let ht;const writeHash=()=>{clearTimeout(ht);ht=setTimeout(()=>{try{history.replaceState(null,'','#'+M[S.m]+'-'+S.c+'-c'+S.v+(S.flat?'-flat':''))}catch(e){}},400)};
+
+/* 지도: 첫 화면과 움직이는 동안은 가벼운 지도(LO), 멈추면 세밀한 지도(HI)로 그린다 */
+const load=w=>{return topojson.feature(w,w.objects.countries).features.map(x=>{const m=x.geometry;
+ /* 나라를 땅덩어리별로 나눠 두고 화면에 보이는 것만 계산한다 */
+ const parts=(m.type==='Polygon'?[m.coordinates]:m.coordinates).map(a=>{const g={type:'Polygon',coordinates:a},c=d3.geoCentroid(g);let far=0;for(const p of a[0])far=Math.max(far,d3.geoDistance(c,p));return{g,c,far}});
+ return{parts,i:NUM[x.id],o:OUT[x.id]&&x.id}})};
+const LO=load(CERI_LOW);let HI=null,feats=LO;
+const cv=$('map'),cx=cv.getContext('2d'),stage=$('stage'),ZMAX=10;
+let rot=[0,0],zoom=1,pan=[0,0],G={},paths=[],P,anim=0,need=0,moving=0,spr={};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const aim=i=>{const o=(stage.classList.contains('strip')?0:22)/zoom;return[-(POS[i][0]-o),zoom>1.3?-POS[i][1]:-Math.max(-35,Math.min(40,POS[i][1]*.6))]};
+const hatch=(bg,fg)=>{const c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,12,12);x.strokeStyle=fg;x.lineWidth=2.4;for(const d of[-12,0,12]){x.beginPath();x.moveTo(d,12);x.lineTo(d+12,0);x.stroke()}
+ const p=cx.createPattern(c,'repeat');p.setTransform(new DOMMatrix().scale(.5));return p};
+const COL={A:hatch('#6250d6','#e6e1ff'),B:'#2a78d6',C:'#eb6834',D:'#b9bfc5',N:hatch('#dfe2e8','#9aa2b0'),X:'#e9ecef'};
+const layout=()=>{
+ const strip=innerWidth<900;stage.classList.toggle('strip',strip);stage.classList.toggle('flat',S.flat);
+ const w=stage.clientWidth,one=strip||S.flat;let h,R,x,y,off=0;
+ if(S.flat){h=Math.round(w*.52);R=0;x=w/2;y=h/2}
+ else if(strip){h=Math.min(w,440);R=h/2-24;x=w/2;y=h/2-6}
+ else{h=Math.max(410,Math.min(innerHeight-300,640));R=Math.min((w-236)/2-4,h/2-30);off=22;x=R+8+off;y=h/2-10}
+ const r=Math.min(devicePixelRatio||1,2);cv.width=(w+off)*r;cv.height=h*r;cv.style.cssText=`height:${h}px;width:${w+off}px;margin-left:${-off}px`;stage.style.setProperty('--mh',h+6+'px');
+ G={w:w+off,h,R,x,y,r,one,off};project()};
+const setP=()=>{
+ if(S.flat){P=d3.geoNaturalEarth1().fitExtent([[2,2],[G.w-2,G.h-2]],{type:'Sphere'});
+  const k=P.scale()*zoom,mx=G.w/2*(zoom-1),my=G.h/2*(zoom-1);pan=[Math.max(-mx,Math.min(mx,pan[0])),Math.max(-my,Math.min(my,pan[1]))];
+  const t=P.translate();P.scale(k).translate([G.w/2+(t[0]-G.w/2)*zoom+pan[0],G.h/2+(t[1]-G.h/2)*zoom+pan[1]])}
+ else P=d3.geoOrthographic().scale(G.R*zoom).translate([G.x,G.y]).rotate(rot).clipAngle(90);
+ P.precision(moving?0:.4).clipExtent([[-12,-12],[G.w+12,G.h+12]])};
+const project=()=>{
+ setP();feats=HI&&(!moving||zoom>5&&!S.flat)?HI:LO;
+ /* 화면에 안 보이는 나라는 계산하지 않는다 */
+ const d=S.flat?0:Math.hypot(Math.max(G.x,G.w-G.x),Math.max(G.y,G.h-G.y))/(G.R*zoom),see=S.flat?9:d>=1?Math.PI/2:Math.asin(d),at=[-rot[0],-rot[1]];
+ const all=see>=9;paths=feats.map(q=>{let p=null,g;for(const a of q.parts)if(all||d3.geoDistance(a.c,at)<=see+a.far+.02){if(!p)g=d3.geoPath(P,p=new Path2D());g(a.g)}return p});
+ stage.classList.toggle('zoomed',zoom>1.02);draw()};
+/* 확대한 구는 화면에 보이는 조각만 붙인다 */
+const stamp=(img,o)=>{const k=o*2/img.width,x0=Math.max(0,G.x-o),y0=Math.max(0,G.y-o),x1=Math.min(G.w,G.x+o),y1=Math.min(G.h,G.y+o);cx.drawImage(img,(x0-G.x+o)/k,(y0-G.y+o)/k,(x1-x0)/k,(y1-y0)/k,x0,y0,x1-x0,y1-y0)};
+const front=i=>S.flat||d3.geoDistance(POS[i],[-rot[0],-rot[1]])<1.5;
+/* 구의 음영과 그림자는 한 번만 그려 두고 다시 쓴다 */
+const sprite=dark=>{const{R,r}=G,key=[R,r,dark].join();if(spr.key===key)return spr;const pad=44,s=2*(R+pad),o=R+pad;
+ const mk=f=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(s*r);const x=c.getContext('2d');x.scale(r,r);f(x);return c};
+ const bg=mk(x=>{if(dark){x.shadowColor='#8fa4e066';x.shadowBlur=26*r}else{x.shadowColor='#3a42602e';x.shadowBlur=26*r;x.shadowOffsetY=14*r}
+  const g=x.createRadialGradient(o-R*.25,o-R*.35,R*.1,o,o,R);g.addColorStop(0,dark?'#eef0f5':'#fff');g.addColorStop(.75,dark?'#cfd3de':'#f1f2f7');g.addColorStop(1,dark?'#a4abbd':'#d9dce6');x.beginPath();x.arc(o,o,R,0,7);x.fillStyle=g;x.fill()});
+ const sh=mk(x=>{const g=x.createRadialGradient(o-R*.2,o-R*.3,R*.55,o,o,R);g.addColorStop(0,'#0000');g.addColorStop(1,dark?'#0a0e2055':'#1a204028');x.beginPath();x.arc(o,o,R,0,7);x.fillStyle=g;x.fill()});
+ return spr={key,bg,sh,o}};
+const draw=()=>{
+ const dark=isDark(),{w,h,R,x,y,r}=G;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,h);cx.save();let sp;
+ if(S.flat){const p=new Path2D();d3.geoPath(P,p)({type:'Sphere'});cx.fillStyle=dark?'#d3d7e0':'#f6f7fa';cx.fill(p);cx.clip(p)}
+ else{sp=sprite(dark);stamp(sp.bg,sp.o*zoom)}
+ /* 색이 같은 나라는 한 번에 칠한다 */
+ cx.lineJoin='round';let me=null;const by={},land=new Path2D();
+ feats.forEach((q,n)=>{const p=paths[n];if(!p)return;const k=q.i?kind(q.i,S.m):'X';(by[k]??=new Path2D()).addPath(p);if(q.i)land.addPath(p);if(q.i===S.c)me=p});
+ for(const k in by){cx.fillStyle=COL[k];cx.fill(by[k])}
+ cx.lineWidth=.6;if(by.X){cx.strokeStyle='#c3c8d2';cx.stroke(by.X)}cx.strokeStyle='#fff';cx.stroke(land);
+ if(me){cx.strokeStyle='#111319';cx.lineWidth=1.1;cx.stroke(me)}
+ if(sp)stamp(sp.sh,sp.o*zoom)
+ cx.restore();
+ const p=P(POS[S.c]);
+ if(p&&front(S.c)&&p[0]>G.off&&p[0]<w&&p[1]>0&&p[1]<h){
+  if(!G.one){const c=$('call'),lx=c.offsetLeft+G.off,ly=c.offsetTop+28;if(p[0]<lx){cx.strokeStyle=dark&&zoom<1.3?'#c9cedb':'#737b8b';cx.lineWidth=1;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(Math.max(p[0],lx-26),ly);cx.lineTo(lx,ly);cx.stroke()}}
+  cx.beginPath();cx.arc(p[0],p[1],4,0,7);cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#111319';cx.lineWidth=1.5;cx.stroke()}
+};
+const queue=()=>{clearTimeout(moving);moving=setTimeout(()=>{moving=0;project()},160);if(!need)need=requestAnimationFrame(()=>{need=0;project()})};
+const halt=()=>{cancelAnimationFrame(anim);anim=0};
+const run=(ms,step)=>{halt();if(calm()){step(1);queue();return}const t0=performance.now(),go=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms));step(1-(1-k)**3);queue();anim=k<1?requestAnimationFrame(go):0};anim=requestAnimationFrame(go)};
+const lat=v=>Math.max(-90,Math.min(90,v));
+const turn=z=>{const z0=zoom,z1=z||zoom;if(S.flat){if(z)run(350,e=>{zoom=z0+(z1-z0)*e});else draw();return}
+ zoom=z1;const b=aim(S.c);zoom=z0;const a=[...rot],d=((b[0]-a[0])%360+540)%360-180;run(650,e=>{zoom=z0+(z1-z0)*e;rot=[a[0]+d*e,a[1]+(b[1]-a[1])*e]})};
+/* 커서가 가리키는 곳을 붙잡은 채 확대한다 */
+const zoomAt=(z,mx,my)=>{z=Math.max(1,Math.min(ZMAX,z));if(z===zoom)return;
+ if(S.flat){const k=z/zoom;pan=[(mx-G.w/2)*(1-k)+pan[0]*k,(my-G.h/2)*(1-k)+pan[1]*k];zoom=z;return}
+ const on=Math.hypot(mx-G.x,my-G.y)<G.R*zoom*.97;setP();const a=on&&P.invert([mx,my]);zoom=z;if(!a)return;
+ for(let n=0;n<2;n++){setP();const b=P.invert([mx,my]);if(!b||isNaN(b[0]))return;rot=[rot[0]+((b[0]-a[0]+540)%360-180),lat(rot[1]+b[1]-a[1])]}};
+const glide=(z,mx,my)=>{const z0=zoom,z1=Math.max(1,Math.min(ZMAX,z));run(260,e=>zoomAt(z0*(z1/z0)**e,mx,my))};
+const hit=(mx,my)=>{
+ cx.setTransform(G.r,0,0,G.r,0,0);const n=paths.findIndex(p=>p&&cx.isPointInPath(p,mx*G.r,my*G.r)),q=feats[n];if(q&&q.i)return q;
+ let b,bd=13;for(const i in POS){if(!front(i))continue;const p=P(POS[i]),d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;b=i}}
+ return b?feats.find(q=>q.i===b):q};
+let dr,ho=0,v=[0,0];const pts=new Map();
+const tip=(t,e)=>{const el=$('tip');if(!t){el.style.display='none';return}el.textContent=t;el.style.display='block';
+ el.style.left=Math.max(6,Math.min(innerWidth-el.offsetWidth-6,e.clientX+14))+'px';el.style.top=Math.max(6,e.clientY-el.offsetHeight-12)+'px'};
+const shift=(dx,dy)=>{if(S.flat)pan=[pan[0]+dx,pan[1]+dy];else{const k=57.3/(G.R*zoom);rot=[rot[0]+dx*k/Math.max(.35,Math.cos(rot[1]*Math.PI/180)),lat(rot[1]-dy*k)]}};
+const two=()=>{const[a,b]=[...pts.values()],r=cv.getBoundingClientRect();return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top}};
+cv.addEventListener('pointerdown',e=>{halt();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});v=[0,0];try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(pts.size===2){dr.mv=1;dr.p=two()}else dr={x:e.clientX,y:e.clientY,mv:0,t:e.timeStamp};tip()});
+cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);
+ if(o&&dr){const dx=e.clientX-o.x,dy=e.clientY-o.y;
+  if(pts.size===2){o.x=e.clientX;o.y=e.clientY;const p=two();shift(p.x-dr.p.x,p.y-dr.p.y);zoomAt(zoom*p.d/dr.p.d,p.x,p.y);dr.p=p;queue();return}
+  if(!dr.mv&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<5)return;dr.mv=1;o.x=e.clientX;o.y=e.clientY;
+  const dt=Math.max(4,e.timeStamp-dr.t);dr.t=e.timeStamp;v=[v[0]*.6+dx/dt*.4,v[1]*.6+dy/dt*.4];shift(dx,dy);queue();return}
+ if(e.pointerType==='touch'||ho||anim)return;const cX=e.clientX,cY=e.clientY;
+ ho=requestAnimationFrame(()=>{ho=0;const b=cv.getBoundingClientRect(),q=hit(cX-b.left,cY-b.top);
+ tip(!q?'':q.i?`${NAME[q.i]} · ${KIND[kind(q.i,S.m)]}\nGPR z ${f(D.gpr_z[q.i][S.m])}\n${cn()} ${f(ceri()[q.i][S.m])}`:q.o?OUT[q.o]+T(' · 자료 없음',' · no data'):T('표본에 없는 나라','Not in the sample'),{clientX:cX,clientY:cY})})});
+cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);const d=dr;if(!d)return;if(pts.size)return;dr=null;
+ if(d.mv){if(e.timeStamp-d.t<60&&Math.hypot(...v)>.08&&!calm()){let t0=performance.now();const go=t=>{const dt=Math.min(40,Math.max(0,t-t0));t0=t;shift(v[0]*dt,v[1]*dt);const k=Math.exp(-dt/320);v=[v[0]*k,v[1]*k];queue();anim=Math.hypot(...v)>.01?requestAnimationFrame(go):0};anim=requestAnimationFrame(go)}return}
+ const b=cv.getBoundingClientRect(),q=hit(e.clientX-b.left,e.clientY-b.top);
+ if(q&&q.i){if(q.i!==S.c){S.c=q.i;render();if(zoom<1.3)turn();else draw()}}else if(q)tip(q.o?OUT[q.o]+T(' · 자료 없음',' · no data'):T('표본에 없는 나라','Not in the sample'),e)});
+cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)dr=null});cv.addEventListener('pointerleave',()=>{cancelAnimationFrame(ho);ho=0;tip()});
+/* 가장 작은 상태에서 더 축소하면 페이지가 스크롤된다 */
+cv.addEventListener('wheel',e=>{const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;
+ if(!S.flat&&Math.hypot(mx-G.x,my-G.y)>G.R*zoom||zoom<=1&&e.deltaY>0)return;e.preventDefault();halt();tip();
+ const dy=Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode===1?33:1)));zoomAt(zoom*Math.exp(-dy*(e.ctrlKey?.01:.0022)),mx,my);queue()},{passive:false});
+cv.addEventListener('dblclick',e=>{const b=cv.getBoundingClientRect();glide(zoom*2,e.clientX-b.left,e.clientY-b.top)});
+cv.addEventListener('keydown',e=>{const s={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];
+ if(s){halt();shift(...s);queue()}else if(e.key==='+'||e.key==='=')$('zi').click();else if(e.key==='-')$('zo').click();else return;e.preventDefault()});
+$('zi').onclick=()=>glide(zoom*1.7,G.x,G.y);$('zo').onclick=()=>glide(zoom/1.7,G.x,G.y);$('zr').onclick=()=>{pan=[0,0];turn(1)};
+const sharp=()=>{HI=load(CERI_HIGH);if(!moving)project()};if(window.CERI_HIGH)sharp();else addEventListener('load',()=>setTimeout(sharp,30));
+
+/* 시계열: 값이 없는 달은 선을 끊고 빗금으로 둔다 */
+const chart=(id,z,color,evs,label)=>{
+ const el=$(id),w=el.clientWidth,h=el.clientHeight||142;if(!w)return;
+ const n=Math.min(S.rng,M.length),a=Math.max(0,Math.min(M.length-n,S.m-Math.floor(n/2))),b=a+n-1;
+ const L=30,Rr=8,T=16,B=20,X=i=>L+(i-a)/(n-1)*(w-L-Rr);
+ const vs=z.slice(a,b+1).filter(v=>v!=null),tk=d3.ticks(Math.min(-1,...vs),Math.max(3,...vs)*1.05,4),lo=Math.min(-1,...vs),hi=Math.max(3,...vs)*1.08,Y=v=>T+(hi-v)/(hi-lo)*(h-T-B);
+ let s=`<defs><pattern id="h${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--null)"/><path d="M0 0V6" style="stroke:var(--line)" stroke-width="2"/></pattern></defs>`;
+ for(let i=a;i<=b;i++)if(z[i]==null){let j=i;while(j<b&&z[j+1]==null)j++;const x0=Math.max(L,X(i-.5)),x1=Math.min(w-Rr,X(j+.5));s+=`<rect x="${x0}" y="${T}" width="${Math.max(1,x1-x0)}" height="${h-T-B}" fill="url(#h${id})"/>`;i=j}
+ for(const t of tk)s+=`<path d="M${L} ${Y(t)}H${w-Rr}" style="stroke:var(--grid)"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${String(t).replace('-','−')}</text>`;
+ const step=n<=60?1:n<=120?2:w>420?5:10;let lx=-99;
+ for(let i=a;i<=b;i++){const y=+M[i].slice(0,4);if(M[i].endsWith('-01')&&y%step===0&&X(i)-lx>36&&X(i)<w-16){lx=X(i);s+=`<text x="${lx}" y="${h-5}" text-anchor="middle">${y}</text>`}}
+ let d='',dots='';for(let i=a;i<=b;i++){if(z[i]==null)continue;const nw=i===a||z[i-1]==null;d+=(nw?'M':'L')+X(i).toFixed(1)+' '+Y(z[i]).toFixed(1);if(nw&&(i===b||z[i+1]==null))dots+=`<circle cx="${X(i)}" cy="${Y(z[i])}" r="1.6" fill="${color}"/>`}
+ s+=`<path d="M${L} ${Y(TH)}H${w-Rr}" style="stroke:var(--sub)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ s+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${n>200?1.3:2}" stroke-linejoin="round"/>${dots}`;
+ for(const e of evs||[]){const i=M.indexOf(e);if(i>=a&&i<=b)s+=`<path d="M${X(i)} 4l4.5 8h-9z" fill="${color}"/>`}
+ const x=X(S.m);s+=`<path d="M${x} ${T}V${h-B}" style="stroke:var(--ink)"/>`;
+ if(z[S.m]!=null)s+=`<circle cx="${x}" cy="${Y(z[S.m])}" r="4.5" fill="${color}" style="stroke:var(--card)" stroke-width="2"/>`;
+ s+='<path class="cr" style="stroke:var(--sub)"/>';el.innerHTML=s;
+ const at=e=>Math.max(a,Math.min(b,Math.round(a+(e.clientX-el.getBoundingClientRect().left-L)/(w-L-Rr)*(n-1))));
+ el.onpointermove=e=>{const i=at(e);el.querySelector('.cr').setAttribute('d',`M${X(i)} ${T}V${h-B}`);tip(`${dot(M[i])}\n${label} ${f(z[i])}${(evs||[]).includes(M[i])?T('\n사건 달','\nEvent month'):''}\n${T('판정선','Threshold')} 2.0`,e)};
+ el.onpointerleave=()=>{el.querySelector('.cr').removeAttribute('d');tip()};
+ el.onclick=e=>{S.m=at(e);render();draw()}};
+
+const span=z=>{const q=z.map((v,i)=>v==null?-1:i).filter(i=>i>=0);return q.length?dot(M[q[0]])+'~'+dot(M[q[q.length-1]]):null};
+const pillars=()=>{const el=$('pil');el.hidden=S.v===1;if(S.v===1)return;
+ const mx=Math.max(4,...PIL.map(q=>Math.abs(D.pillar_z[q[0]][S.c][S.m]??0)));let why=[],s=`<div class="p" style="grid-template-columns:1fr auto"><span>${T('기둥별 z','Pillar z')}</span><b>${T('기둥 수 k','Pillars k')} = ${D.k2[S.c][S.m]??0} / 4</b></div>`;
+ for(const[k,n]of PIL){const z=D.pillar_z[k][S.c],v=z[S.m];
+  if(v==null){const r=span(z);s+=`<div class="p"><span>${n}</span><em>${r?T('이 달 값 없음','No value this month'):T('이 나라는 자료 없음','No data for this country')}</em></div>`;if(r)why.push(`${n}${T(' 값이 있는 기간: ',' available: ')}${r}${z.filter(q=>q!=null).length<M.indexOf(r.slice(8).replace('.','-'))-M.indexOf(r.slice(0,7).replace('.','-'))+1?T(' (중간에 빈 달 있음)',' (with gaps)'):''}`);else why.push(T(`이 나라는 ${n} 자료가 없음`,`${n}: no data for this country`))}
+  else{const p=Math.abs(v)/mx*50;s+=`<div class="p"><span>${n}</span><u><s style="${v<0?'right':'left'}:50%;width:${p}%"></s></u><b>${f(v)}</b></div>`}}
+ el.innerHTML=s+(why.length?`<div id="why">${why.map(esc).join('<br>')}</div>`:'')};
+const chips=(el,list,q)=>{el.innerHTML=list.map(m=>`<button class="chip${q&&q.includes(m)?' q':''}" data-m="${m}" aria-pressed="${m===M[S.m]}">${dot(m)}</button>`).join('')||`<span class="note">${T('사건 없음','No events')}</span>`};
+const press=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===String(v))};
+const render=()=>{
+ const k=kind(S.c,S.m),nm=NAME[S.c],cnt={A:0,B:0,C:0,D:0,N:0};for(const c of CT)cnt[kind(c.iso3,S.m)]++;
+ $('mon').textContent=dot(M[S.m]);$('cap').textContent=T(`34개국 가운데 GPR과 ${cn()}이 같은 달에 함께 2.0 이상인 나라는 ${cnt.A}개국.`,`Of 34 countries, ${cnt.A} had both GPR and ${cn()} at 2.0 or more this month.`);
+ $('leg').innerHTML=Object.keys(KIND).map(q=>`<li><span class="dot ${q}"></span>${KIND[q]}${q==='X'?'':`<b>${cnt[q]}</b>`}</li>`).join('');
+ $('mk').textContent=S.v===1?T('주가·환율','stocks, FX'):T('주가·환율·국채금리·원자재','stocks, FX, yields, commodities');
+ for(const e of document.querySelectorAll('.cn'))e.textContent=cn();
+ $('sel').value=S.c;$('cd').className='dot '+k;$('kind').textContent=dot(M[S.m])+' · '+KIND[k];
+ for(const[i,v]of[['vg',D.gpr_z[S.c][S.m]],['vc',ceri()[S.c][S.m]]]){$(i).textContent=f(v);$(i).className=v==null?'no':''}
+ pillars();$('pt').textContent=nm+T(' 월별 추이',' by month');$('evn').textContent=S.v===2?T('▲ 시장 충격 사건','▲ Market shock event'):'';
+ chart('c1',D.gpr_z[S.c],'#2a78d6',D.gpr_events[S.c],'GPR z');chart('c2',ceri()[S.c],'#eb6834',S.v===2?D.ceri2_events[S.c]:null,cn());
+ $('t').value=S.m;$('t').setAttribute('aria-valuetext',dot(M[S.m]));
+ for(const b of $('jump').children)b.setAttribute('aria-pressed',b.dataset.m===M[S.m]);
+ const g=D.gpr_events[S.c]||[],c=D.ceri2_events[S.c]||[];
+ $('eh').textContent=T(nm+' 사건 목록','Events: '+nm);$('e1h').textContent=T(`보도 급등 사건 ${g.length}건`,`${g.length} news surge events`);chips($('e1'),g);
+ $('e2h').textContent=T(`CERI 2.0 시장 충격 사건 ${c.length}건`,`${c.length} CERI 2.0 market shock events`);chips($('e2'),c,D.ceri2_gpr_quiet_events[S.c]);
+ $('e2n').textContent=T('주황 테두리는 ±1개월 안에 보도 급등이 없던 사건이다.','Orange outline: no news surge within one month either side.')+(S.v===1?T(' CERI 1.0의 사건 목록은 자료에 들어 있지 않아 CERI 2.0 목록을 보여 준다.',' The data has no CERI 1.0 event list, so the CERI 2.0 list is shown.'):'');
+ $('th').textContent=T(`${dot(M[S.m])} 34개국 값을 표로 보기`,`Table of all 34 countries, ${dot(M[S.m])}`);
+ $('tb').innerHTML=CT.map(c=>`<tr><td><button data-c="${c.iso3}">${esc(NAME[c.iso3])}</button></td><td>${f(D.gpr_z[c.iso3][S.m])}</td><td>${f(ceri()[c.iso3][S.m])}</td><td>${KIND[kind(c.iso3,S.m)]}</td></tr>`).join('');
+ press('ver',S.v);press('rng',S.rng);press('proj',S.flat?'flat':'globe');if(!timer)writeHash()};
+const go=m=>{S.m=Math.max(0,Math.min(last,m));render();draw()};
+
+const up=()=>innerWidth<900?stage.scrollIntoView({behavior:'smooth',block:'start'}):scrollTo({top:0,behavior:'smooth'});
+/* 재생 */
+let timer=0;const ico=()=>{$('play').innerHTML=timer?'<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg>';$('play').setAttribute('aria-label',timer?T('멈춤','Pause'):T('재생','Play'))};
+const stop=()=>{clearInterval(timer);timer=0;ico()};
+$('play').onclick=()=>{if(timer){stop();writeHash();return}if(S.m===last)S.m=0;timer=setInterval(()=>{if(S.m>=last){stop();writeHash()}else go(S.m+1)},220);ico()};
+$('t').max=last;$('t').oninput=e=>{stop();go(+e.target.value)};$('prev').onclick=()=>{stop();go(S.m-1)};$('next').onclick=()=>{stop();go(S.m+1)};
+$('yr').innerHTML=[1992,1996,2000,2004,2008,2012,2016,2020,2024,2026].map((y,i)=>`<span class="${i%2&&i<9||i===8?'odd':''}" style="left:${M.indexOf(y+'-01')/last*100}%">${y}</span>`).join('');
+for(const i of['jump','e1','e2'])$(i).onclick=e=>{const b=e.target.closest('[data-m]');if(b){stop();go(M.indexOf(b.dataset.m));if(i!=='jump')up()}};
+$('tb').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.c=b.dataset.c;render();turn();up()}};
+$('sel').onchange=e=>{S.c=e.target.value;render();turn()};
+$('ver').onclick=e=>{const v=e.target.dataset.v;if(v){S.v=+v;render();draw()}};
+$('rng').onclick=e=>{const v=e.target.dataset.v;if(v){S.rng=+v;render()}};
+$('proj').onclick=e=>{const v=e.target.dataset.v;if(v){S.flat=v==='flat';zoom=1;pan=[0,0];rot=aim(S.c);render();layout()}};
+$('toMethod').onclick=()=>$('method').scrollIntoView({behavior:'smooth'});
+
+/* 확정 결과 막대(지시서 표의 값 그대로) */
+const pair=(n,a,b,k)=>`<div class="r" style="--k:var(--ceri)"><span>${n}, ${T(`신호 ${k}건`,`${k} signals`)}</span><span>${a}%</span><div style="width:${a*3}%"></div></div><div class="r" style="--k:var(--calm);margin-top:4px"><span>${T('평소','Normally')}</span><span>${b}%</span><div style="width:${b*3}%"></div></div>`;
+const lists=()=>{$('jump').innerHTML=JUMP.map(([m,n])=>`<button class="chip" data-m="${m}">${dot(m)} ${n}</button>`).join('');
+ $('sel').innerHTML=CT.map(c=>c.iso3).sort((a,b)=>NAME[a].localeCompare(NAME[b],CERI.lang)).map(i=>`<option value="${i}">${esc(NAME[i])}</option>`).join('');
+ $('g2').innerHTML=pair(T('수출','Exports'),'25.9','21.3',324)+pair(T('산업생산','Industrial production'),'27.6','22.1',246);$('g3').innerHTML=pair(T('CERI 1.0 산업생산','CERI 1.0 industrial production'),'27.3','22.1',187)};lists();
+document.addEventListener('ceri:lang',()=>{words();lists();ico();render();draw()});
+
+/* 밝기 */
+const root=document.documentElement;function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+readHash();
+const themed=()=>{draw()};
+new MutationObserver(themed).observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',themed);
+addEventListener('hashchange',()=>{readHash();rot=aim(S.c);render();layout()});
+ico();stage.classList.toggle('strip',innerWidth<900);rot=aim(S.c);render();layout();themed();
+let pw=stage.clientWidth,ph=innerHeight;
+const fit=()=>{const w=stage.clientWidth;if(w===pw&&(innerWidth<900||innerHeight===ph))return;pw=w;ph=innerHeight;layout();render()};
+addEventListener('resize',fit);const ro=new ResizeObserver(fit);ro.observe(stage);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();draw()}});cv.addEventListener('contextrestored',()=>draw());
+document.fonts?.ready.then(()=>{render();draw()});
+}
+</script>
+<script src="../assets/world-high.js" async></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko" data-root="..">
+<head>
+<meta charset="utf-8">
+<title data-en="About the project, CERI">프로젝트 소개, CERI</title>
+<meta name="description" content="CERI의 연구 배경, CERI 1.0과 2.0의 차이, 산출 방법, 확인한 것과 확인하지 못한 것.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.w{max-width:1240px;margin:auto;padding:0 32px}
+.top{background:linear-gradient(115deg,var(--bg) 35%,var(--soft));border-bottom:1px solid var(--line);overflow:clip}
+.top .w{max-width:1560px;display:grid;grid-template-columns:minmax(360px,1fr) minmax(420px,1.2fr) 290px;gap:24px;align-items:center;min-height:min(680px,calc(100vh - 70px))}
+h1{font-size:clamp(32px,3.1vw,46px);line-height:1.25;font-weight:750;letter-spacing:-.035em}
+.top p.l{font-size:17px;color:var(--sub);margin:20px 0 28px;max-width:32em}
+.scene{position:relative;height:540px;perspective:1100px}
+.orb{position:absolute;width:min(470px,96%);aspect-ratio:1;left:50%;top:52%;transform:translate(-56%,-46%)}.orb canvas{width:100%;height:100%;display:block}
+.pane{position:absolute;width:248px;background:#14171ef2;color:#f2f3f6;border-radius:6px;padding:11px 12px;font-size:13px;box-shadow:0 22px 44px #1a20383d;border:1px solid #ffffff26}
+.pane b{display:block;line-height:1.3}.pane span{font-size:12px;color:#aab0bc}.pane svg{display:block;width:100%;height:92px;margin-top:6px}
+#m1{right:0;top:18px;transform:rotateY(-24deg) rotateX(4deg)}#m2{right:7%;bottom:22px;transform:rotateY(-24deg) rotateX(4deg)}#m3{left:-4px;bottom:44px;width:190px;transform:rotateY(26deg) rotateX(3deg)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:26px}.pts li{display:grid;grid-template-columns:52px 1fr;gap:14px;font-size:14px;line-height:1.55;color:var(--sub)}.pts b{display:block;font-size:16px;color:var(--ink)}
+.ic{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}.ic svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section{padding:92px 0 0}
+.tag{font-size:13px;font-weight:650;color:var(--sub);margin-bottom:10px}
+h2{font-size:clamp(28px,3.3vw,42px);line-height:1.15;font-weight:750;letter-spacing:-.03em;max-width:22em}
+h2+.ko{font-size:20px;font-weight:600;margin-top:12px}
+html[lang=en] .ko{display:none}
+.body{max-width:68ch;color:var(--sub);margin-top:18px;font-size:17px}.body+.body{margin-top:12px}
+h3{font-size:19px;margin:44px 0 6px}
+.scroll{overflow-x:auto;margin-top:14px}
+.note{font-size:13.5px;color:var(--sub);margin-top:8px;max-width:80ch}
+#net{display:block;width:100%;min-width:720px}#net text{font-size:15px;fill:var(--ink)}#net .s{font-size:13px;fill:var(--sub)}#net rect{fill:var(--card);stroke:var(--line)}#net .k{fill:var(--on)}#net .kt{fill:var(--onink);font-weight:650}#net path{fill:none;stroke:var(--grey);stroke-width:1.4}
+#heat{display:block;cursor:pointer}.key{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:10px 0 0;font-size:14px}.key li{display:flex;align-items:center;gap:7px}.key i{width:13px;height:13px;border:1px solid var(--line);border-radius:3px}
+.vs{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vs>div{padding:30px 32px}.vs>div:last-child{background:var(--on);color:var(--onink)}.vs>div:last-child :is(p,dt){color:color-mix(in srgb,var(--onink) 72%,transparent)}
+.vs strong{font-size:34px;letter-spacing:-.02em}.vs p{color:var(--sub);margin:6px 0 20px;min-height:3.2em}
+.pil{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:22px;font-size:14px;font-weight:600;text-align:center}.pil span{padding:14px 2px;border-radius:9px;border:1px solid currentColor}.pil .no{opacity:.38;border-style:dashed;font-weight:500}
+.vs dl{margin:0}.vs dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:10px 0;font-size:15px}.vs dt{color:var(--sub)}.vs dd{margin:0;font-weight:650;text-align:right}
+.flow{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink)}
+.flow li{padding:18px 18px 0 0;font-size:14.5px;color:var(--sub);position:relative}.flow li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--on)}.flow b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--sub);font-weight:600}td:first-child{font-weight:650;white-space:nowrap}
+em{font-style:normal;color:var(--sub);border:1px dashed var(--grey);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:500;white-space:nowrap}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;margin-top:12px}.res div{border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--sub)}.res b{display:block;font-size:23px;color:var(--ink);line-height:1.3}
+#people{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}#people li{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;gap:18px}
+.av{width:58px;height:58px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:22px;font-weight:700;flex:none;color:var(--grey)}.av svg{width:30px}
+#people dl{margin:0;flex:1}#people dl div{padding:3px 0}#people dt{font-size:12.5px;color:var(--sub)}#people dd{margin:0;font-weight:600}
+.end{margin-top:96px;background:#17191d;color:#fff}.end .w{padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}.end p{color:#b4b9c4;font-size:18px;margin-top:8px}.end .btn{background:#fff;color:#17191d;border-color:#fff}
+.end+.foot{margin-top:0}
+#tip{position:fixed;z-index:30;display:none;pointer-events:none;white-space:pre-line;background:var(--on);color:var(--onink);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4}
+.wait{opacity:0}
+@media(max-width:1180px){.top .w{grid-template-columns:1fr 1fr;padding-top:36px;padding-bottom:44px}.pts{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.scene{height:460px}}
+@media(max-width:860px){.w{padding:0 16px}.scene{max-width:480px;width:100%;margin:auto}.top .w{grid-template-columns:minmax(0,1fr)}.pts,.vs,.res{grid-template-columns:minmax(0,1fr)}.res{gap:22px}.flow{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink)}.flow li{padding:0 0 22px 22px}.flow li::before{top:6px;left:-7px}
+section{padding-top:68px}.scene{height:400px}.orb{width:min(350px,92%)}.pane{width:190px}#m3{width:158px}.vs>div{padding:24px 20px}.pil{font-size:13px}.st thead{display:none}.st tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.st td{display:block;border:0;padding:3px 0}}
+@media(max-width:560px){.btn{width:100%}}
+</style>
+</head>
+<body>
+<script>CERI.header('project')</script>
+<main>
+<div class="top"><div class="w">
+<div><h1 class="in" data-en="CERI aims for a deeper understanding of global economic risk.">CERI는,<br>글로벌 경제의 리스크를<br>더 깊이 이해하고자 합니다.</h1>
+<p class="l in" style="--i:1" data-en="CERI is a student research project that sets newspaper coverage beside market prices, to see how economic shocks appear in each country.">신문 보도와 시장 가격을 나란히 놓고, 경제 충격이 나라마다 어떻게 나타나는지 살펴보는 연구 프로젝트입니다.</p>
+<a class="btn go in" style="--i:2" href="../dashboard/"><span data-en="Explore now">지금 바로 확인하기</span><i>→</i></a></div>
+<div class="scene in" style="--i:1"><div class="orb"><canvas id="globe" role="img" aria-label="회전하는 지구본" data-en-label="Rotating globe"></canvas></div><div class="pane" id="m1"></div><div class="pane" id="m2"></div><div class="pane" id="m3"></div></div>
+<ul class="pts in" style="--i:3">
+<li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9zM10 20V5h4v15zM16 20v-7h4v7zM2 20h20"/></svg></span><span><b data-en="34 countries, monthly">34개국의 월별 자료</b><span data-en="From January 1992 to September 2026, 417 months.">1992년 1월부터 2026년 9월까지 417개월을 다룹니다.</span></span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 15l5-6 4 4 8-9M3 20h18"/></svg></span><span><b data-en="News and prices, side by side">보도와 가격을 함께 비교</b><span data-en="GPR reads newspapers. CERI reads market prices.">GPR은 신문 보도량을, CERI는 시장 가격을 봅니다.</span></span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.500M12 16.500v.01"/></svg></span><span><b data-en="Limits stated openly">한계도 그대로 공개</b><span data-en="We also report what we could not confirm.">확인하지 못한 결과도 함께 적습니다.</span></span></li></ul>
+</div></div>
+<div class="w">
+<section id="about" class="rise"><div class="tag">About CERI</div><h2>Understanding the Global Economy Through Risk Intelligence.</h2><p class="ko">CERI는 글로벌 경제의 위험을 데이터로 분석합니다.</p>
+<p class="body" data-en="CERI (Center for Economic Risk Intelligence) is a research project on uncertainty in the world economy and on economic shocks by country.">CERI(Center for Economic Risk Intelligence)는 세계 경제의 불확실성과 국가별 경제 충격을 분석하기 위한 연구 프로젝트이다.</p>
+<p class="body" data-en="Rather than treating risk as a string of separate events, it uses data to look at how geopolitical factors and economic movements appear in each country.">경제적 위험을 단순히 개별 사건으로 바라보는 것이 아니라, 지정학적 요인과 경제적 변동이 국가별로 어떻게 나타나는지 데이터 기반으로 살펴본다.</p></section>
+
+<section id="background"><div class="rise"><div class="tag">Research background</div><h2>Why Economic Risk Matters.</h2><p class="ko">경제 위험을 숫자로 비교해야 하는 이유</p>
+<p class="body" data-en="As countries depend on each other more, a political or economic shock in one region can reach others quickly. Geopolitical conflict, financial crises and commodity price swings can all widen uncertainty.">세계 경제는 국가 간 상호의존성이 높아지면서 특정 지역에서 발생한 정치적·경제적 충격이 다른 국가로 빠르게 전파될 수 있다. 지정학적 갈등, 금융위기, 원자재 가격 변동 등 다양한 요인이 경제적 불확실성을 확대할 수 있다.</p>
+<p class="body" data-en="News coverage alone does not show whether markets moved. Comparing countries needs a measure built on the same rule everywhere.">보도량만으로는 시장이 실제로 움직였는지 알기 어렵다. 나라 사이의 차이를 비교하려면 같은 기준으로 만든 지표가 필요하다.</p></div>
+<h3 data-en="How a shock reaches the two indices">충격이 두 지수에 기록되는 길</h3>
+<div class="scroll"><svg id="net" viewBox="0 0 1000 330" role="img" aria-label="충격의 원인이 신문 보도와 시장 가격을 거쳐 GPR과 CERI에 기록되는 과정을 그린 개념도" data-en-label="Concept diagram: causes of a shock are recorded through news in GPR and through prices in CERI">
+<path d="M190 65C290 65 290 65 400 65M190 65C300 65 300 235 400 235M190 165C300 165 300 235 400 235M190 265C300 265 300 235 400 235M600 65C690 65 690 65 760 65M600 235C690 235 690 235 760 235"/>
+<rect x="10" y="38" width="180" height="54" rx="10"/><rect x="10" y="138" width="180" height="54" rx="10"/><rect x="10" y="238" width="180" height="54" rx="10"/><rect x="400" y="30" width="200" height="70" rx="10"/><rect x="400" y="170" width="200" height="130" rx="10"/><rect class="k" x="760" y="30" width="230" height="70" rx="10"/><rect class="k" x="760" y="200" width="230" height="70" rx="10"/>
+<g text-anchor="middle"><text x="100" y="70" data-en="Geopolitical conflict">지정학적 갈등</text><text x="100" y="170" data-en="Financial crisis">금융위기</text><text x="100" y="270" data-en="Commodity prices">원자재 가격 변동</text><text x="500" y="70" data-en="News coverage">신문 보도</text><text x="500" y="202" data-en="Market prices">시장 가격</text><text class="s" x="500" y="232" data-en="Stocks, exchange rate">주가, 환율</text><text class="s" x="500" y="256" data-en="Bond yields, commodities">국채금리, 원자재</text><text class="s" x="500" y="280" data-en="(last two: CERI 2.0 only)">(뒤의 둘은 CERI 2.0만)</text><text class="kt" x="875" y="70">GPR</text><text class="kt" x="875" y="240">CERI</text></g></svg></div>
+<p class="note" data-en="Concept diagram. The lines show what each index reads, not statistically tested channels between countries.">개념도이다. 선은 각 지수가 무엇을 읽는지 나타내며, 나라 사이의 전파 경로를 통계로 검증한 결과가 아니다.</p>
+<h3 data-en="34 countries, 417 months">34개국, 417개월 한눈에 보기</h3>
+<p class="note" data-en="Each row is a country and each column a month. Select a cell to open it in the dashboard.">가로줄은 나라, 세로줄은 달이다. 칸을 누르면 대시보드에서 그 달을 볼 수 있다.</p>
+<ul class="key" id="hl"></ul><div class="scroll" id="heatw"><canvas id="heat" role="img" aria-label="34개국의 월별 유형 표. 1992년 1월부터 2026년 9월까지, CERI 1.0 기준" data-en-label="Monthly type of 34 countries, January 1992 to September 2026, CERI 1.0"></canvas></div>
+<p class="note" data-en="Based on CERI 1.0. Shocks in the same month do not imply that one caused the other.">CERI 1.0 기준. 같은 달에 함께 나타난 것이 원인을 뜻하지는 않는다.</p></section>
+
+<section id="what"><div class="rise"><div class="tag">What is CERI?</div><h2>From Geopolitical Risk to Economic Risk Intelligence.</h2><p class="ko">CERI 1.0과 CERI 2.0</p>
+<p class="body" data-en="GPR counts news about geopolitical tension. CERI complements it with market prices. Both versions are compared with GPR in the same month; they differ in which prices they read.">GPR은 지정학적 긴장을 다룬 보도를 센다. CERI는 시장 가격으로 이를 보완한다. 두 버전 모두 같은 달의 GPR과 비교하며, 어떤 가격을 읽는지가 다르다.</p></div>
+<div class="vs rise"><div><strong>CERI 1.0</strong><p data-en="Reads shocks from stock prices and exchange rates. The main results of the study use this version.">주가와 환율에서 충격을 읽는다. 연구의 중심 결과는 이 버전으로 냈다.</p>
+<div class="pil"><span data-en="Stocks">주가</span><span data-en="FX">환율</span><span class="no" data-en="Yields">국채금리</span><span class="no" data-en="Commod.">원자재</span></div>
+<dl><div><dt data-en="Pillars">기둥</dt><dd data-en="2">2개</dd></div><div><dt data-en="Valid country-months">유효 국가-월</dt><dd>13,484</dd></div><div><dt data-en="Added value">더해지는 가치</dt><dd data-en="Not confirmed (187 signals)">확인하지 못함(신호 187건)</dd></div></dl></div>
+<div><strong>CERI 2.0</strong><p data-en="Adds government bond yields and commodities. The number of pillars with data differs by country and period.">국채금리와 원자재를 더했다. 나라와 기간에 따라 값이 있는 기둥 수가 다르다.</p>
+<div class="pil"><span data-en="Stocks">주가</span><span data-en="FX">환율</span><span data-en="Yields">국채금리</span><span data-en="Commod.">원자재</span></div>
+<dl><div><dt data-en="Pillars">기둥</dt><dd data-en="up to 4">최대 4개</dd></div><div><dt data-en="Valid country-months">유효 국가-월</dt><dd>13,565</dd></div><div><dt data-en="Added value">더해지는 가치</dt><dd data-en="Not confirmed (216 signals)">확인하지 못함(신호 216건)</dd></div></dl></div></div></section>
+
+<section id="method"><div class="rise"><div class="tag">Methodology</div><h2>How We Measure Economic Risk.</h2><p class="ko">경제 위험을 재는 방법</p></div>
+<ol class="flow rise"><li><b data-en="Collect">자료 모으기</b><span data-en="Monthly news and market price data for 34 countries.">34개국의 월별 보도량과 시장 가격을 모은다.</span></li><li><b data-en="Standardise">표준화</b><span data-en="Values are turned into z-scores so countries can be compared.">나라끼리 비교할 수 있게 z점수로 바꾼다.</span></li><li><b data-en="Combine">지수 만들기</b><span data-en="Two or four price pillars form CERI. Months under the exclusion rules stay blank.">가격 기둥 2개 또는 4개로 CERI를 만든다. 제외 규칙에 걸린 달은 비워 둔다.</span></li><li><b data-en="Threshold 2.0">판정선 2.0</b><span data-en="A month at 2.0 or more counts as a surge or shock. The first after six quiet months is an event.">2.0 이상이면 급등이나 충격으로 본다. 직전 6개월에 없었다면 사건의 첫 달이다.</span></li><li><b data-en="Four types">네 유형</b><span data-en="GPR and CERI in the same month give Both, News only, Market only or Calm.">같은 달의 GPR과 CERI를 비교해 일치, 보도만, 충격만, 평시로 나눈다.</span></li></ol>
+<h3 data-en="Definitions and formulas">지표의 정의와 계산식</h3>
+<table class="st"><thead><tr><th data-en="Indicator">지표</th><th data-en="Definition">정의</th><th data-en="Formula">계산식</th></tr></thead><tbody>
+<tr><td>GPR z</td><td data-en="Geopolitical Risk. A country index of news coverage, as a z-score.">Geopolitical Risk. 신문 보도량으로 만든 국가별 지정학 위험 지수의 z점수</td><td id="f-gpr"></td></tr>
+<tr><td>CERI 1.0</td><td data-en="Country economic shock index from stock prices and exchange rates.">주가와 환율로 만든 국가별 경제 충격 지수</td><td id="f-ceri1"></td></tr>
+<tr><td>CERI 2.0</td><td data-en="The same idea with bond yields and commodities added.">국채금리와 원자재를 더한 국가별 경제 충격 지수</td><td id="f-ceri2"></td></tr></tbody></table>
+<h3 data-en="Data sources">자료 출처</h3>
+<table class="st"><tbody><tr><td data-en="GPR country index">GPR 국가지수</td><td id="s-gpr"></td></tr><tr><td data-en="Stock prices">주가</td><td id="s-stock"></td></tr><tr><td data-en="Exchange rates">환율</td><td id="s-fx"></td></tr><tr><td data-en="Government bond yields">국채금리</td><td id="s-rate"></td></tr><tr><td data-en="Commodities">원자재</td><td id="s-commodity"></td></tr></tbody></table>
+<h3 data-en="What we found, and what we could not confirm">확인한 것과 확인하지 못한 것</h3>
+<div class="res"><div><b data-en="New information: met">새 정보: 충족</b><p data-en="Of 505 news surges, 88.1% had no market shock within one month either side.">보도 급등 사건 505건 중 88.1%는 ±1개월 안에 시장 충격이 없었다.</p></div><div><b data-en="Validity: weakly met">타당성: 약하게 충족</b><p data-en="Exports 25.9% against 21.3% normally (324 signals). Industrial production 27.6% against 22.1% (246 signals).">수출 25.9%, 평소 21.3%(신호 324건). 산업생산 27.6%, 평소 22.1%(신호 246건).</p></div><div><b data-en="Added value: not confirmed">더해지는 가치: 확인하지 못함</b><p data-en="CERI 1.0: 27.3% against 22.1%, 187 signals, Holm p = 0.096. CERI 2.0: effect +0.015, 216 signals, p = 0.597.">CERI 1.0은 27.3%, 평소 22.1%(신호 187건, Holm p = 0.096). CERI 2.0은 효과 +0.015(신호 216건, p = 0.597).</p></div></div>
+<p class="note" data-en="CERI does not separate causes, so a market-only month is not evidence of a hidden geopolitical crisis. Whether CERI moves ahead of the economy was not tested.">CERI는 충격의 원인을 가리지 않으므로 충격만 나타난 달을 지정학 위기로 읽을 수 없다. 경제보다 먼저 움직이는지는 검증하지 않았다.</p></section>
+
+<section id="team"><div class="rise"><div class="tag">Research team</div><h2>Meet the Team Behind CERI.</h2><p class="ko">TEAM CERI</p>
+<p class="body" data-en="Project: Design and validation of a country economic shock index (CERI) that complements GPR with market prices.">연구 프로젝트: 시장 가격으로 GPR을 보완하는 국가별 경제 충격 지수(CERI) 설계와 검증</p></div><ul id="people"></ul></section>
+</div>
+<div class="end"><div class="w"><div><h2>Explore the Data.</h2><p data-en="See global economic risk for yourself.">글로벌 경제의 위험을 직접 확인해보세요.</p></div><a class="btn go" href="../dashboard/"><span data-en="Explore now">지금 바로 확인하기</span><i>→</i></a></div></div>
+</main><div id="tip"></div>
+<script>CERI.footer()</script>
+<script src="../assets/geo.js"></script><script src="../assets/world-low.js"></script><script src="../assets/data.js"></script><script src="../assets/content.js"></script><script src="../assets/globe.js"></script><script src="../assets/project.js"></script>
+</body>
+</html>
