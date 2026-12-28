@@ -25,7 +25,7 @@ const soon=()=>`<em>${T('입력 예정','To be added')}</em>`;
 const fill=()=>{
  mini($('m1'),D.ceri2.RUS,'2012-01','2016-12',T('러시아 CERI 2.0','Russia, CERI 2.0'),'#eb6834');mini($('m2'),D.gpr_z.USA,'2000-01','2004-12',T('미국 GPR z','United States, GPR z'),'#5b8fe0');mini($('m3'),D.ceri1.ITA,'2018-01','2022-12',T('이탈리아 CERI 1.0','Italy, CERI 1.0'),'#eb6834');
  const K=KN();$('hl').innerHTML=Object.keys(K).map(k=>`<li><i style="background:${COL[k]||(k==='D'?'var(--line)':'var(--bg)')}"></i>${K[k]}</li>`).join('');
- for(const k in C.formula)$('f-'+k).innerHTML=C.formula[k]?esc(C.formula[k]):soon();for(const k in C.source)$('s-'+k).innerHTML=C.source[k]?esc(C.source[k]):soon();
+ for(const[o,p]of[[C.formula,'f-'],[C.source,'s-']])for(const k in o){const e=$(p+k);if(e){const v=CERI.lang==='en'&&o[k+'En']||o[k];e.innerHTML=v?esc(v):soon()}}
  $('people').innerHTML=(C.team.length?C.team:[{}]).map(p=>`<li><div class="av" aria-hidden="true">${p.name?esc((CERI.lang==='en'&&p.nameEn||p.name)[0]):'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0z"/></svg>'}</div><dl>${[['name',T('이름','Name')],['role',T('담당 역할','Role')],['field',T('연구·개발 분야','Field')]].map(([a,b])=>`<div><dt>${b}</dt><dd>${p[a]?esc(CERI.lang==='en'&&p[a+'En']||p[a]):soon()}</dd></div>`).join('')}</dl></li>`).join('');
  heat()};
 fill();document.addEventListener('ceri:lang',fill);let ow=0;new ResizeObserver(()=>{const w=$('heatw').clientWidth;if(w!==ow){ow=w;heat()}}).observe($('heatw'));new MutationObserver(heat).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});document.fonts?.ready.then(heat);
